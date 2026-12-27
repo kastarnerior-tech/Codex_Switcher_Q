@@ -9,9 +9,9 @@
     <RootNamespace>ChatGPT.SwitcherQ.App</RootNamespace>
     <ApplicationIcon>..\..\assets\ChatGPTSwitcherQ.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.6.1</Version>
-    <AssemblyVersion>1.6.1.0</AssemblyVersion>
-    <FileVersion>1.6.1.0</FileVersion>
+    <Version>1.6.2</Version>
+    <AssemblyVersion>1.6.2.0</AssemblyVersion>
+    <FileVersion>1.6.2.0</FileVersion>
     <Product>ChatGPT Switcher Q</Product>
     <Company>ChatGPT Switcher Q Contributors</Company>
     <Description>Native Windows multi-account launcher for official ChatGPT/Codex desktop app</Description>

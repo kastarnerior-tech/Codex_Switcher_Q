@@ -47,6 +47,8 @@ public sealed class CodexNotifyHookService
 
         if (enabled)
         {
+            // Self-heal any previously poisoned notify-chain.json (e.g. containing --previous-notify pointing back to Switcher Q).
+            var existingChain = ReadChainedCommand(profileId);
             if (existingArgs is not null &&
                 existingArgs.Length == 3 &&
                 string.Equals(existingArgs[0], desiredArgs[0], StringComparison.OrdinalIgnoreCase) &&
@@ -56,11 +58,22 @@ public sealed class CodexNotifyHookService
                 return false;
             }
 
-            // Preserve any non-Switcher existing notify command (e.g. codex-computer-use.exe turn-ended).
+            // Preserve any non-Switcher existing notify command (e.g. codex-computer-use.exe turn-ended),
+            // stripping any recursive --previous-notify wrapper injected by OpenAI.Codex / codex-computer-use.exe.
             if (existingArgs is not null && existingArgs.Length > 0 && !IsSwitcherExecutable(existingArgs[0]))
             {
-                SaveChainedCommand(chainPath, existingArgs);
-                _logger.Info($"Chained existing notify command for {profileId}: {Path.GetFileName(existingArgs[0])}");
+                var sanitized = SanitizeChainedCommand(existingArgs, out var modified);
+                if (sanitized is not null && sanitized.Length > 0)
+                {
+                    SaveChainedCommand(chainPath, sanitized);
+                    _logger.Info(modified
+                        ? $"Chained sanitized notify command for {profileId} (stripped recursive --previous-notify): {Path.GetFileName(sanitized[0])}"
+                        : $"Chained existing notify command for {profileId}: {Path.GetFileName(sanitized[0])}");
+                }
+                else if (existingChain is null && File.Exists(chainPath))
+                {
+                    try { File.Delete(chainPath); } catch { }
+                }
             }
 
             var newLine = FormatNotifyLine(desiredArgs);
@@ -112,13 +125,68 @@ public sealed class CodexNotifyHookService
             var json = File.ReadAllText(chainPath, Encoding.UTF8);
             var arr = JsonSerializer.Deserialize<string[]>(json);
             if (arr is null || arr.Length == 0 || string.IsNullOrWhiteSpace(arr[0])) return null;
-            if (IsSwitcherExecutable(arr[0])) return null; // Prevent infinite recursion.
-            return arr;
+
+            var sanitized = SanitizeChainedCommand(arr, out var modified);
+            if (sanitized is null || sanitized.Length == 0)
+            {
+                try { File.Delete(chainPath); } catch { }
+                _logger.Warn($"Removed recursive/invalid notify-chain.json for {profileId}");
+                return null;
+            }
+            if (modified)
+            {
+                SaveChainedCommand(chainPath, sanitized);
+                _logger.Warn($"Self-healed recursive notify-chain.json for {profileId} (stripped --previous-notify)");
+            }
+            return sanitized;
         }
         catch
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// Removes any `--previous-notify` wrapper arguments (injected by `codex-computer-use.exe` when it wraps
+    /// Switcher Q's notify hook) and rejects commands referencing ChatGPTSwitcherQ.exe to prevent fork bombs.
+    /// </summary>
+    public static string[]? SanitizeChainedCommand(string[]? args, out bool modified)
+    {
+        modified = false;
+        if (args is null || args.Length == 0 || string.IsNullOrWhiteSpace(args[0]))
+            return null;
+        if (IsSwitcherExecutable(args[0]) || ContainsSwitcherReference(args[0]))
+        {
+            modified = true;
+            return null;
+        }
+
+        var clean = new List<string>(args.Length);
+        for (var i = 0; i < args.Length; i++)
+        {
+            var token = args[i];
+            if (string.Equals(token, "--previous-notify", StringComparison.OrdinalIgnoreCase))
+            {
+                modified = true;
+                if (i + 1 < args.Length) i++; // Skip its wrapped JSON/command payload too.
+                continue;
+            }
+            if (token.StartsWith("--previous-notify=", StringComparison.OrdinalIgnoreCase))
+            {
+                modified = true;
+                continue;
+            }
+            if (ContainsSwitcherReference(token))
+            {
+                modified = true;
+                continue;
+            }
+            clean.Add(token);
+        }
+
+        if (clean.Count == 0 || string.IsNullOrWhiteSpace(clean[0]))
+            return null;
+        return clean.ToArray();
     }
 
     public (bool IsActive, bool HasChainedCommand) InspectHook(string profileId)
@@ -173,6 +241,10 @@ public sealed class CodexNotifyHookService
 
     private static bool IsSwitcherExecutable(string path) =>
         Path.GetFileName(path).Equals("ChatGPTSwitcherQ.exe", StringComparison.OrdinalIgnoreCase);
+
+    private static bool ContainsSwitcherReference(string value) =>
+        !string.IsNullOrEmpty(value) &&
+        value.Contains("ChatGPTSwitcherQ.exe", StringComparison.OrdinalIgnoreCase);
 
     private static void SaveChainedCommand(string chainPath, string[] args)
     {

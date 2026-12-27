@@ -1701,12 +1701,18 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private readonly Dictionary<string, DateTimeOffset> _recentNotifyKeys = new(StringComparer.OrdinalIgnoreCase);
+
     public void HandleIpcNotify(string profileId, string? rawJsonPayload)
     {
         var profile = _state.Profiles.FirstOrDefault(p => string.Equals(p.Id, profileId, StringComparison.OrdinalIgnoreCase));
         if (profile is null) return;
 
         var (title, message, eventType) = CustomNotificationService.ParseCodexNotifyEvent(rawJsonPayload);
+        var dedupKey = BuildNotifyDedupKey(profile.Id, rawJsonPayload, title, message);
+        if (!ShouldShowNotifyEvent(_recentNotifyKeys, dedupKey, DateTimeOffset.UtcNow))
+            return;
+
         var suppressed = _state.Preferences.SuppressNotificationWhenFocused && _processManager.IsProfileWindowForeground(profile.Id);
 
         RecordNotificationHistory(profile, title, message, markAsRead: suppressed);
@@ -1715,6 +1721,42 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             return;
 
         ShowCustomNotificationForProfile(profile, title, message, eventType);
+    }
+
+    public static string BuildNotifyDedupKey(string profileId, string? rawJsonPayload, string title, string message)
+    {
+        if (!string.IsNullOrWhiteSpace(rawJsonPayload))
+        {
+            try
+            {
+                var node = System.Text.Json.Nodes.JsonNode.Parse(rawJsonPayload) as System.Text.Json.Nodes.JsonObject;
+                var threadId = node?["thread-id"]?.GetValue<string>() ?? node?["thread_id"]?.GetValue<string>();
+                var turnId = node?["turn-id"]?.GetValue<string>() ?? node?["turn_id"]?.GetValue<string>();
+                var type = node?["type"]?.GetValue<string>() ?? string.Empty;
+                if (!string.IsNullOrWhiteSpace(turnId))
+                    return $"{profileId}|{type}|{threadId}|{turnId}";
+            }
+            catch { }
+        }
+        return $"{profileId}|{title}|{message}";
+    }
+
+    public static bool ShouldShowNotifyEvent(
+        Dictionary<string, DateTimeOffset> cache,
+        string key,
+        DateTimeOffset nowUtc,
+        int ttlSeconds = 30)
+    {
+        if (cache.Count > 64)
+        {
+            var cutoff = nowUtc.AddSeconds(-ttlSeconds);
+            foreach (var oldKey in cache.Where(kv => kv.Value < cutoff).Select(kv => kv.Key).ToList())
+                cache.Remove(oldKey);
+        }
+        if (cache.TryGetValue(key, out var seenAt) && (nowUtc - seenAt).TotalSeconds < ttlSeconds)
+            return false;
+        cache[key] = nowUtc;
+        return true;
     }
 
     private void RecordNotificationHistory(ProfileRecord? profile, string title, string message, bool markAsRead = false)

@@ -182,7 +182,15 @@ public partial class App : System.Windows.Application
     {
         try
         {
+            // Hard recursion guard: never re-enter --notify when spawned from our own chained hook.
+            if (string.Equals(Environment.GetEnvironmentVariable(AppConstants.EnvNotifyActive), "1", StringComparison.Ordinal))
+            {
+                Shutdown(0);
+                return;
+            }
+
             // Always chain the original pre-existing notify command (e.g. codex-computer-use.exe turn-ended).
+            // ReadChainedCommand strips any recursive --previous-notify wrapper automatically.
             var chained = notifyHooks.ReadChainedCommand(profileId);
             if (chained is not null && chained.Length > 0)
             {
@@ -193,6 +201,7 @@ public partial class App : System.Windows.Application
                         UseShellExecute = false,
                         CreateNoWindow = true
                     };
+                    psi.Environment[AppConstants.EnvNotifyActive] = "1";
                     for (var i = 1; i < chained.Length; i++) psi.ArgumentList.Add(chained[i]);
                     foreach (var extra in trailingArgs) psi.ArgumentList.Add(extra);
                     using var _ = Process.Start(psi);

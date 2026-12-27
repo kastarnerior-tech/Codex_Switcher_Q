@@ -869,6 +869,93 @@ public sealed class SwitcherTests : IDisposable
         item.Dispose();
     }
 
+    [Fact]
+    public void CodexNotifyHookService_StripsRecursivePreviousNotifyWrapper()
+    {
+        var profiles = new ProfileService(_layout, _store, _logger);
+        var p = profiles.CreateProfile("NotifyLoop", "#FF8A5B", "sparkles", false);
+        var cfgPath = Path.Combine(_layout.GetCodexHome(p.Id), "config.toml");
+        var switcherExe = @"C:\Apps\ChatGPTSwitcherQ.exe";
+        var cuaExe = @"C:\Apps\OpenAI.Codex\codex-computer-use.exe";
+
+        // Exact real-world wrapper pattern injected by codex-computer-use.exe that caused the infinite fork bomb.
+        // Top-level TOML key must appear before the first [section] header.
+        var wrapped =
+            $"notify = [ \"{cuaExe.Replace("\\", "\\\\")}\", \"turn-ended\", \"--previous-notify\", " +
+            $"\"[\\\"{switcherExe.Replace("\\", "\\\\\\\\")}\\\",\\\"--notify\\\",\\\"{p.Id}\\\"]\" ]\n";
+        File.WriteAllText(cfgPath, wrapped + File.ReadAllText(cfgPath, Encoding.UTF8), new UTF8Encoding(false));
+
+        var hooks = new CodexNotifyHookService(_layout, _logger);
+        Assert.True(hooks.EnsureNotifyHook(p.Id, switcherExe, enabled: true));
+
+        var chained = hooks.ReadChainedCommand(p.Id);
+        Assert.NotNull(chained);
+        Assert.Equal(2, chained!.Length);
+        Assert.Equal(cuaExe, chained[0]);
+        Assert.Equal("turn-ended", chained[1]);
+        Assert.DoesNotContain(chained, s => s.Contains("--previous-notify", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(chained, s => s.Contains("ChatGPTSwitcherQ.exe", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void CodexNotifyHookService_SelfHealsPoisonedNotifyChainOnIdempotentRunAndRead()
+    {
+        var profiles = new ProfileService(_layout, _store, _logger);
+        var p = profiles.CreateProfile("SelfHeal", "#9467E8", "code", false);
+        var switcherExe = @"C:\Apps\ChatGPTSwitcherQ.exe";
+        var cuaExe = @"C:\Apps\OpenAI.Codex\codex-computer-use.exe";
+        var hooks = new CodexNotifyHookService(_layout, _logger);
+
+        Assert.True(hooks.EnsureNotifyHook(p.Id, switcherExe, enabled: true));
+
+        // Poison notify-chain.json with both --previous-notify and --previous-notify=... styles.
+        var chainPath = _layout.GetNotifyChainPath(p.Id);
+        Directory.CreateDirectory(Path.GetDirectoryName(chainPath)!);
+        var poisoned = JsonSerializer.Serialize(new[]
+        {
+            cuaExe,
+            "turn-ended",
+            "--previous-notify",
+            $"[\"{switcherExe.Replace("\\", "\\\\")}\",\"--notify\",\"{p.Id}\"]",
+            "--previous-notify=[\"C:\\\\ChatGPTSwitcherQ.exe\"]"
+        });
+        File.WriteAllText(chainPath, poisoned, new UTF8Encoding(false));
+
+        // Even though config.toml already matches desiredArgs (idempotent early return), EnsureNotifyHook must heal the chain!
+        Assert.False(hooks.EnsureNotifyHook(p.Id, switcherExe, enabled: true));
+
+        var healedDisk = File.ReadAllText(chainPath, Encoding.UTF8);
+        Assert.DoesNotContain("--previous-notify", healedDisk, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ChatGPTSwitcherQ.exe", healedDisk, StringComparison.OrdinalIgnoreCase);
+
+        var chained = hooks.ReadChainedCommand(p.Id);
+        Assert.NotNull(chained);
+        Assert.Equal(new[] { cuaExe, "turn-ended" }, chained);
+
+        // Fully self-referencing chain must be deleted and return null.
+        File.WriteAllText(chainPath, JsonSerializer.Serialize(new[] { switcherExe, "--notify", p.Id }), new UTF8Encoding(false));
+        Assert.Null(hooks.ReadChainedCommand(p.Id));
+        Assert.False(File.Exists(chainPath));
+    }
+
+    [Fact]
+    public void MainViewModel_DeduplicatesIdenticalNotifyTurnEventsWithinTtl()
+    {
+        var cache = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
+        var t0 = DateTimeOffset.UtcNow;
+        var payload1 = "{\"type\":\"agent-turn-complete\",\"thread-id\":\"th-1\",\"turn-id\":\"turn-1\",\"last-assistant-message\":\"Done\"}";
+        var payload2 = "{\"type\":\"agent-turn-complete\",\"thread-id\":\"th-1\",\"turn-id\":\"turn-2\",\"last-assistant-message\":\"Done\"}";
+
+        var k1 = MainViewModel.BuildNotifyDedupKey("profile-002", payload1, "Ответ готов", "Done");
+        var k1Dup = MainViewModel.BuildNotifyDedupKey("profile-002", payload1, "Ответ готов", "Done");
+        var k2 = MainViewModel.BuildNotifyDedupKey("profile-002", payload2, "Ответ готов", "Done");
+
+        Assert.True(MainViewModel.ShouldShowNotifyEvent(cache, k1, t0, ttlSeconds: 30));
+        Assert.False(MainViewModel.ShouldShowNotifyEvent(cache, k1Dup, t0.AddSeconds(5), ttlSeconds: 30));
+        Assert.True(MainViewModel.ShouldShowNotifyEvent(cache, k2, t0.AddSeconds(5), ttlSeconds: 30));
+        Assert.True(MainViewModel.ShouldShowNotifyEvent(cache, k1, t0.AddSeconds(35), ttlSeconds: 30));
+    }
+
     private static string Base64Url(string text) =>
         Convert.ToBase64String(Encoding.UTF8.GetBytes(text)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 

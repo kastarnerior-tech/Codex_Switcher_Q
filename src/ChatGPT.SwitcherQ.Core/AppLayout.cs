@@ -174,7 +174,7 @@ public static class AppConstants
 {
     public const string ProductName = "ChatGPT Switcher Q";
     public const string Subtitle = "Your accounts. Your workspaces. One launcher.";
-    public const string AppVersion = "1.6.1";
+    public const string AppVersion = "1.6.2";
     public const string PackageName = "OpenAI.Codex";
     public const string ExecutionAlias = "chatgpt-desktop.exe";
     public const string TargetExecutableName = "ChatGPT.exe";
@@ -188,6 +188,7 @@ public static class AppConstants
     public const string EnvCodexHome = "CODEX_HOME";
     public const string EnvElectronUserData = "CODEX_ELECTRON_USER_DATA_PATH";
     public const string EnvSparkleEnabled = "CODEX_SPARKLE_ENABLED";
+    public const string EnvNotifyActive = "CSQ_NOTIFY_ACTIVE";
     public const string SwitchUserDataDir = "--user-data-dir=";
 }
 

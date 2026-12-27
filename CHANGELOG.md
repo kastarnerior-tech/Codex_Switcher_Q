@@ -2,6 +2,15 @@
 
 Все заметные изменения проекта документируются в этом файле.
 
+## [1.6.2] — 2026-12-28
+
+### Исправлено (Критично)
+- **Устранён бесконечный цикл (fork bomb) кастомных уведомлений** (`CodexNotifyHookService.cs`, `App.xaml.cs`, `MainViewModel.cs`):
+  - **Причина:** `codex-computer-use.exe` / `OpenAI.Codex` оборачивает предыдущую команду `notify` через флаг `--previous-notify ["...ChatGPTSwitcherQ.exe","--notify","profile-NNN"]`. Ранее `CodexNotifyHookService` проверял только `args[0]` (`codex-computer-use.exe`) и сохранял всю обёрнутую строку целиком в `notify-chain.json`, из-за чего после каждого завершения хода запускалась бесконечная цепочка `ChatGPTSwitcherQ.exe --notify` ↔ `codex-computer-use.exe --previous-notify`.
+  - **Исправление 1 (санитизация и самолечение цепочки):** добавлен `SanitizeChainedCommand`, который вырезает `--previous-notify` (и `--previous-notify=...`) вместе с его аргументом и отбрасывает любые ссылки на `ChatGPTSwitcherQ.exe`. Метод работает при сохранении, при восстановлении и при чтении — уже заражённые `notify-chain.json` из версий `1.3–1.6.1` автоматически исправляются при запуске.
+  - **Исправление 2 (жёсткий барьер рекурсии процесса):** добавлена переменная окружения `CSQ_NOTIFY_ACTIVE=1` при запуске дочерней команды `notify-chain.json`; при её наличии `HandleNotifyHookAsync` немедленно завершается без повторной обработки.
+  - **Исправление 3 (дедупликация уведомлений):** `HandleIpcNotify` теперь подавляет повторные события с одинаковым `(profileId, type, thread-id, turn-id)` в окне 30 секунд.
+
 ## [1.6.1] — 2026-12-27
 
 ### Исправлено
