@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChatGPT.SwitcherQ.Core/ChatGPT.SwitcherQ.Core.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Security/ChatGPT.SwitcherQ.Security.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Storage/ChatGPT.SwitcherQ.Storage.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Profiles/ChatGPT.SwitcherQ.Profiles.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Launcher/ChatGPT.SwitcherQ.Launcher.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.ProcessManager/ChatGPT.SwitcherQ.ProcessManager.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Diagnostics/ChatGPT.SwitcherQ.Diagnostics.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.Updater/ChatGPT.SwitcherQ.Updater.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.UI/ChatGPT.SwitcherQ.UI.csproj" />
+    <Project Path="src/ChatGPT.SwitcherQ.App/ChatGPT.SwitcherQ.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChatGPT.SwitcherQ.Tests/ChatGPT.SwitcherQ.Tests.csproj" />
+  </Folder>
+</Solution>

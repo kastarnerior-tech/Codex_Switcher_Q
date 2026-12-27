@@ -1,0 +1,20 @@
+<Application x:Class="ChatGPT.SwitcherQ.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:ChatGPT.SwitcherQ.UI;assembly=ChatGPT.SwitcherQ.UI"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ChatGPT.SwitcherQ.UI;component/Themes/Tokens.SunsetDarkGlass.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/ChatGPT.SwitcherQ.UI;component/Themes/LiquidGlass.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/ChatGPT.SwitcherQ.UI;component/Themes/Strings.ru.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <ui:HexToBrushConverter x:Key="HexToBrush" />
+            <ui:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <ui:NullToVisibilityConverter x:Key="NullToVis" />
+            <ui:StatusToBrushConverter x:Key="StatusToBrush" />
+            <ui:IconKeyToGeometryConverter x:Key="IconToGeo" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

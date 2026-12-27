@@ -1,0 +1,116 @@
+<Window x:Class="ChatGPT.SwitcherQ.App.ProtocolRouterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="{DynamicResource StrRouterWindowTitle}"
+        Icon="pack://application:,,,/ChatGPTSwitcherQ;component/Assets/ChatGPTSwitcherQ.ico"
+        Width="470" SizeToContent="Height" MaxHeight="640"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Background="#101014"
+        TextElement.Foreground="{StaticResource BrushTextPrimary}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        PreviewKeyDown="OnPreviewKeyDown"
+        Loaded="OnLoaded">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="38"
+                            GlassFrameThickness="0"
+                            CornerRadius="12"
+                            ResizeBorderThickness="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid>
+        <Border Background="{StaticResource BrushWindowBackdrop}" />
+        <Border Background="{StaticResource BrushGlowOrange}" />
+        <Border Background="{StaticResource BrushGlowPurple}" />
+        <Border BorderBrush="#38FFFFFF" BorderThickness="1" />
+
+        <StackPanel Margin="22,16,22,20">
+            <Grid Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/ChatGPTSwitcherQ;component/Assets/ChatGPTSwitcherQ-256.png"
+                           Width="20" Height="20" Margin="0,0,8,0" />
+                    <TextBlock Text="{DynamicResource StrRouterHeading}" FontSize="15.5" FontWeight="SemiBold" />
+                </StackPanel>
+                <Button Style="{StaticResource IconGhostButton}" HorizontalAlignment="Right" Width="28" Height="28"
+                        Click="OnCancelClick" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Path Data="{StaticResource GeoClose}" Stroke="{StaticResource BrushTextSecondary}" StrokeThickness="1.8" Width="10" Height="10" Stretch="Uniform" />
+                </Button>
+            </Grid>
+
+            <Border Background="#18FFFFFF" CornerRadius="9" Padding="10,7" Margin="0,0,0,14">
+                <TextBlock x:Name="UrlPreview" FontSize="11.5" Foreground="{StaticResource BrushTextSecondary}"
+                           TextTrimming="CharacterEllipsis" />
+            </Border>
+
+            <TextBlock Text="{DynamicResource StrRouterHint}"
+                       FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,0,0,10" />
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="380">
+                <ItemsControl x:Name="TargetsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Margin="0,0,0,8" Cursor="Hand" Click="OnTargetClick" Tag="{Binding}"
+                                    Foreground="{StaticResource BrushTextPrimary}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd" CornerRadius="13" Padding="13,11"
+                                                Background="#1EFFFFFF" BorderThickness="1.2"
+                                                BorderBrush="{Binding AccentHex, Converter={StaticResource HexToBrush}, ConverterParameter=75}">
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Width="24" Height="24" CornerRadius="7" Background="#24FFFFFF" Margin="0,0,11,0">
+                                                        <TextBlock Text="{Binding Hotkey}" FontSize="11.5" FontWeight="Bold"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                   Foreground="{StaticResource BrushTextSecondary}" />
+                                                    </Border>
+                                                    <Ellipse Width="10" Height="10" Margin="0,0,10,0"
+                                                             Fill="{Binding AccentHex, Converter={StaticResource HexToBrush}}" />
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" />
+                                                            <Border Background="#38FF8A5B" CornerRadius="6" Padding="6,1" Margin="8,0,0,0"
+                                                                    Visibility="{Binding IsPendingAuth, Converter={StaticResource BoolToVis}}">
+                                                                <TextBlock Text="{DynamicResource StrRouterPendingAuth}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource BrushSunsetOrange}" />
+                                                            </Border>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="{StaticResource BrushTextSecondary}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                        CornerRadius="10" Padding="8,3"
+                                                        Background="#28134E4A"
+                                                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{DynamicResource StrRouterRunning}" FontSize="10.5" Foreground="{StaticResource BrushRunning}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsPendingAuth}" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#30FF8A5B" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrushSunsetOrange}" />
+                                            </DataTrigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#32FFFFFF" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrushSunsetOrange}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Button Style="{StaticResource GlassActionButton}" HorizontalAlignment="Right"
+                    Margin="0,8,0,0" MinHeight="32" Padding="14,5" Content="{DynamicResource StrCancel}" Click="OnCancelClick" />
+        </StackPanel>
+    </Grid>
+</Window>

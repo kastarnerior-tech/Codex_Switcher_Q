@@ -1,0 +1,150 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Window / Chrome -->
+    <sys:String x:Key="StrTipMinimize">Свернуть</sys:String>
+    <sys:String x:Key="StrTipMaximize">Развернуть</sys:String>
+    <sys:String x:Key="StrTipClose">Закрыть</sys:String>
+    <sys:String x:Key="StrTipMainStatus">Открыть или сфокусировать основной ChatGPT (не изменяется Switcher Q)</sys:String>
+    <sys:String x:Key="StrTipOpenDataRoot">Открыть папку данных ChatGPT Switcher Q</sys:String>
+    <sys:String x:Key="StrTipRefresh">Обновить статусы (F5)</sys:String>
+    <sys:String x:Key="StrTipDiagnostics">Диагностика и совместимость</sys:String>
+    <sys:String x:Key="StrTipSettings">Настройки</sys:String>
+    <sys:String x:Key="StrTipActions">Действия</sys:String>
+    <sys:String x:Key="StrAddAccount">Добавить аккаунт</sys:String>
+    <sys:String x:Key="StrDuplicateAccount">Дубликат аккаунта</sys:String>
+
+    <!-- Card Context Menu -->
+    <sys:String x:Key="StrMenuOpenFocus">Открыть / Показать</sys:String>
+    <sys:String x:Key="StrMenuRestart">Перезапустить</sys:String>
+    <sys:String x:Key="StrMenuClose">Закрыть окно профиля</sys:String>
+    <sys:String x:Key="StrMenuForceClose">Принудительно завершить</sys:String>
+    <sys:String x:Key="StrMenuEdit">Переименовать / Иконка и цвет</sys:String>
+    <sys:String x:Key="StrMenuPin">Закрепить / Открепить</sys:String>
+    <sys:String x:Key="StrMenuMoveLeft">Переместить влево</sys:String>
+    <sys:String x:Key="StrMenuMoveRight">Переместить вправо</sys:String>
+    <sys:String x:Key="StrMenuShortcut">Создать ярлык на рабочем столе</sys:String>
+    <sys:String x:Key="StrMenuCopyProtocol">Копировать личный протокол (codex-q-…)</sys:String>
+    <sys:String x:Key="StrMenuTestNotification">Проверить уведомление профиля</sys:String>
+    <sys:String x:Key="StrMenuOpenFolder">Открыть папку профиля</sys:String>
+    <sys:String x:Key="StrMenuDiagnostics">Диагностика профиля</sys:String>
+    <sys:String x:Key="StrMenuDelete">Удалить профиль…</sys:String>
+
+    <!-- Common Buttons -->
+    <sys:String x:Key="StrCancel">Отмена</sys:String>
+    <sys:String x:Key="StrSave">Сохранить</sys:String>
+    <sys:String x:Key="StrDone">Готово</sys:String>
+    <sys:String x:Key="StrClose">Закрыть</sys:String>
+    <sys:String x:Key="StrCopy">Копировать</sys:String>
+
+    <!-- Add Account Wizard -->
+    <sys:String x:Key="StrWizardTitle">Новый аккаунт ChatGPT</sys:String>
+    <sys:String x:Key="StrWizardIntro">Создаётся полностью независимая папка данных (CODEX_HOME и Electron) со своей отдельной иконкой на панели задач и своими уведомлениями.</sys:String>
+    <sys:String x:Key="StrWizardNameLabel">Название профиля</sys:String>
+    <sys:String x:Key="StrWizardNamePlaceholder">Например: Рабочий, Личный</sys:String>
+    <sys:String x:Key="StrAccentColorLabel">Акцентный цвет</sys:String>
+    <sys:String x:Key="StrCardIconLabel">Иконка карточки</sys:String>
+    <sys:String x:Key="StrWizardCreateShortcut">Создать отдельный ярлык на рабочем столе</sys:String>
+    <sys:String x:Key="StrWizardAutoLaunch">Запускать автоматически вместе с ChatGPT Switcher Q</sys:String>
+    <sys:String x:Key="StrWizardCreateAndSignIn">Создать и войти</sys:String>
+
+    <!-- Edit Profile Modal -->
+    <sys:String x:Key="StrEditTitle">Редактирование профиля</sys:String>
+    <sys:String x:Key="StrEditNameLabel">Название</sys:String>
+    <sys:String x:Key="StrEditIconLabel">Иконка</sys:String>
+    <sys:String x:Key="StrEditNotesLabel">Заметка (необязательно)</sys:String>
+    <sys:String x:Key="StrEditNotesPlaceholder">Например: Командный воркспейс</sys:String>
+    <sys:String x:Key="StrEditProtocolLabel">Личный протокол профиля</sys:String>
+    <sys:String x:Key="StrEditAutoLaunch">Автозапуск при старте ChatGPT Switcher Q</sys:String>
+    <sys:String x:Key="StrEditNotifications">Показывать кастомные уведомления для этого профиля</sys:String>
+    <sys:String x:Key="StrTestNotification">Тест уведомления</sys:String>
+
+    <!-- Delete Modal -->
+    <sys:String x:Key="StrDeleteTitle">Удалить профиль?</sys:String>
+    <sys:String x:Key="StrDeleteDescPrefix">Карточка </sys:String>
+    <sys:String x:Key="StrDeleteDescSuffix"> будет убрана из списка. По умолчанию локальные данные и сессия остаются на диске.</sys:String>
+    <sys:String x:Key="StrDeleteAlsoData">Также навсегда удалить все локальные данные этого профиля</sys:String>
+    <sys:String x:Key="StrDeleteConfirm">Подтвердить удаление</sys:String>
+
+    <!-- Settings Modal -->
+    <sys:String x:Key="StrSettingsTitle">Настройки</sys:String>
+    <sys:String x:Key="StrOptMinToTray">Сворачивать в системный трей при закрытии окна</sys:String>
+    <sys:String x:Key="StrOptStartMin">Запускать свёрнутым в трей</sys:String>
+    <sys:String x:Key="StrOptStartWithWin">Запускать ChatGPT Switcher Q вместе с Windows</sys:String>
+    <sys:String x:Key="StrOptReducedMotion">Режим уменьшенной анимации</sys:String>
+    <sys:String x:Key="StrOptDisableTelemetry">Передавать переменные отключения телеметрии дочерним профилям</sys:String>
+    <sys:String x:Key="StrOptRestoreExt">Возвращать манифест расширения браузера основному ChatGPT при закрытии</sys:String>
+    <sys:String x:Key="StrLanguageLabel">Язык интерфейса</sys:String>
+
+    <sys:String x:Key="StrNotifSectionTitle">Кастомные уведомления и значки профилей</sys:String>
+    <sys:String x:Key="StrOptEnableCustomNotif">Показывать собственные уведомления Switcher Q (отличные от ChatGPT)</sys:String>
+    <sys:String x:Key="StrOptCustomNotifSound">Воспроизводить мягкий фирменный звук уведомлений</sys:String>
+    <sys:String x:Key="StrOptSyncNotifyHook">Подключать хук уведомлений Codex в профилях (сохраняет Computer Use)</sys:String>
+    <sys:String x:Key="StrNotifDurationLabel">Длительность показа</sys:String>
+    <sys:String x:Key="StrNotifHint">Каждый профиль получает цветную иконку ChatGPT на панели задач и всплывающее уведомление с акцентом профиля (не забирает фокус, клик открывает окно).</sys:String>
+
+    <sys:String x:Key="StrMainSyncTitle">Плагины и MCP из основного аккаунта</sys:String>
+    <sys:String x:Key="StrMainSyncButton">Скопировать плагины и MCP во все профили</sys:String>
+
+    <sys:String x:Key="StrRouterSectionTitle">Протоколы аккаунтов и маршрутизатор codex://</sys:String>
+    <sys:String x:Key="StrRouterEnableBtn">Включить маршрутизатор codex://</sys:String>
+    <sys:String x:Key="StrRouterDefaultAppsBtn">Приложения по умолчанию</sys:String>
+    <sys:String x:Key="StrRouterDisableBtn">Отключить</sys:String>
+
+    <sys:String x:Key="StrBackupsTitle">Резервные копии конфигурации</sys:String>
+    <sys:String x:Key="StrBackupsCreate">Создать копию</sys:String>
+    <sys:String x:Key="StrBackupsRestore">Восстановить</sys:String>
+
+    <!-- Diagnostics Modal -->
+    <sys:String x:Key="StrDiagTitle">Диагностика и совместимость</sys:String>
+    <sys:String x:Key="StrDiagRestoreExt">Вернуть расширение Main</sys:String>
+    <sys:String x:Key="StrDiagCopySafe">Копировать безопасный отчёт</sys:String>
+
+    <!-- Protocol Router Window -->
+    <sys:String x:Key="StrRouterWindowTitle">ChatGPT Switcher Q — Выбор профиля</sys:String>
+    <sys:String x:Key="StrRouterHeading">Открыть ссылку codex://</sys:String>
+    <sys:String x:Key="StrRouterHint">Выберите аккаунт ChatGPT (клавиши 1–9, Enter или Esc):</sys:String>
+    <sys:String x:Key="StrRouterPendingAuth">Ожидает вход</sys:String>
+    <sys:String x:Key="StrRouterRunning">Работает</sys:String>
+
+    <!-- v1.4.0 Additions -->
+    <sys:String x:Key="StrTipViewMode">Переключить вид (Сетка / Список)</sys:String>
+    <sys:String x:Key="StrTipNotifications">История уведомлений</sys:String>
+    <sys:String x:Key="StrTipQuickSwitcher">Быстрый переключатель (Ctrl+Alt+Space)</sys:String>
+    <sys:String x:Key="StrMenuTerminal">Открыть терминал (Codex CLI)</sys:String>
+    <sys:String x:Key="StrMenuSyncOne">Синхронизировать с Main</sys:String>
+    <sys:String x:Key="StrMenuClearCache">Очистить кэш Electron</sys:String>
+    <sys:String x:Key="StrMenuReminder">Напомнить через…</sys:String>
+    <sys:String x:Key="StrRem30m">Через 30 минут</sys:String>
+    <sys:String x:Key="StrRem1h">Через 1 час</sys:String>
+    <sys:String x:Key="StrRem2h">Через 2 часа</sys:String>
+    <sys:String x:Key="StrRem5h">Через 5 часов</sys:String>
+    <sys:String x:Key="StrRemClear">Отменить напоминание</sys:String>
+    <sys:String x:Key="StrEditSoundLabel">Звук уведомления профиля</sys:String>
+    <sys:String x:Key="StrOptSuppressFocused">Не показывать уведомление, если окно профиля уже активно</sys:String>
+    <sys:String x:Key="StrOptTintBorder">Подкрашивать рамку окна цветом профиля (Windows 11)</sys:String>
+    <sys:String x:Key="StrOptRenameTitle">Называть окна, значки и ярлыки именем аккаунта</sys:String>
+    <sys:String x:Key="StrOptHotkeyLabel">Глобальная горячая клавиша переключателя</sys:String>
+    <sys:String x:Key="StrSyncOptPlugins">Плагины</sys:String>
+    <sys:String x:Key="StrSyncOptMcp">MCP-серверы</sys:String>
+    <sys:String x:Key="StrSyncOptSkills">Skills</sys:String>
+    <sys:String x:Key="StrSyncOptAgents">AGENTS.md</sys:String>
+    <sys:String x:Key="StrOrphansTitle">Найденные на диске сохранённые профили</sys:String>
+    <sys:String x:Key="StrOrphansRestore">Подключить</sys:String>
+    <sys:String x:Key="StrOrphansDelete">Удалить</sys:String>
+    <sys:String x:Key="StrNotifHistoryTitle">История уведомлений</sys:String>
+    <sys:String x:Key="StrNotifMarkRead">Прочитать все</sys:String>
+    <sys:String x:Key="StrNotifClear">Очистить</sys:String>
+    <sys:String x:Key="StrNotifEmpty">Новых уведомлений пока нет. События профилей будут появляться здесь.</sys:String>
+    <sys:String x:Key="StrQuickSwitcherTitle">Быстрый переключатель — ChatGPT Switcher Q</sys:String>
+    <sys:String x:Key="StrQuickSwitcherPlaceholder">Перейти к аккаунту…</sys:String>
+    <sys:String x:Key="StrQuickSwitcherHint">↑↓ выбор · Enter открыть · 1–9 мгновенно · Esc закрыть</sys:String>
+
+    <!-- v1.5.0 Taskbar Icons -->
+    <sys:String x:Key="StrTaskbarIconStyleLabel">Иконка в панели задач</sys:String>
+    <sys:String x:Key="StrIconStyleSymbol">Символ профиля + цвет</sys:String>
+    <sys:String x:Key="StrIconStyleChatGpt">Логотип ChatGPT + цвет</sys:String>
+    <sys:String x:Key="StrIconStyleCustom">Своя картинка (.png / .ico)</sys:String>
+    <sys:String x:Key="StrChooseCustomIcon">Выбрать файл…</sys:String>
+    <sys:String x:Key="StrClearCustomIcon">Сбросить</sys:String>
+</ResourceDictionary>

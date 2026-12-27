@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.Core\ChatGPT.SwitcherQ.Core.csproj" />
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.Security\ChatGPT.SwitcherQ.Security.csproj" />
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.Storage\ChatGPT.SwitcherQ.Storage.csproj" />
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.Profiles\ChatGPT.SwitcherQ.Profiles.csproj" />
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.Launcher\ChatGPT.SwitcherQ.Launcher.csproj" />
+    <ProjectReference Include="..\ChatGPT.SwitcherQ.ProcessManager\ChatGPT.SwitcherQ.ProcessManager.csproj" />
+  </ItemGroup>
+</Project>

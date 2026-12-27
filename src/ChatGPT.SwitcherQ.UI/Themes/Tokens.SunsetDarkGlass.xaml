@@ -1,0 +1,185 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ChatGPT Switcher Q — Sunset Dark Liquid Glass Tokens -->
+
+    <!-- Core Palette -->
+    <Color x:Key="ColorBgVoid">#101014</Color>
+    <Color x:Key="ColorBgBase">#14131A</Color>
+    <Color x:Key="ColorBgElevated">#1B1A22</Color>
+    <Color x:Key="ColorBgGlassSurface">#BF1E1C28</Color>
+    <Color x:Key="ColorBgGlassCardTop">#D9231E2D</Color>
+    <Color x:Key="ColorBgGlassCardBottom">#E616141E</Color>
+    <Color x:Key="ColorBgInset">#A6121118</Color>
+    <Color x:Key="ColorBgInsetDeep">#D60D0C12</Color>
+    <Color x:Key="ColorModalSurface">#F5181622</Color>
+    <Color x:Key="ColorPopupSurface">#FA1A1826</Color>
+
+    <!-- Sunset Accents -->
+    <Color x:Key="ColorSunsetOrange">#FF8A5B</Color>
+    <Color x:Key="ColorWarmCoral">#FF6478</Color>
+    <Color x:Key="ColorSunsetPurple">#9467E8</Color>
+    <Color x:Key="ColorSoftLavender">#B59BFF</Color>
+    <Color x:Key="ColorAmberGlow">#FFC26B</Color>
+
+    <!-- Text -->
+    <Color x:Key="ColorTextPrimary">#F5F2F8</Color>
+    <Color x:Key="ColorTextSecondary">#A7A1B3</Color>
+    <Color x:Key="ColorTextMuted">#7F788E</Color>
+    <Color x:Key="ColorTextOnAccent">#16101B</Color>
+
+    <!-- Borders / Specular Rims -->
+    <Color x:Key="ColorBorderGlass">#29F5F2F8</Color>
+    <Color x:Key="ColorBorderGlassStrong">#52F5F2F8</Color>
+    <Color x:Key="ColorSpecularTop">#33FFFFFF</Color>
+
+    <!-- Semantic Statuses -->
+    <Color x:Key="ColorRunning">#5EEAD4</Color>
+    <Color x:Key="ColorRunningBg">#2E134E4A</Color>
+    <Color x:Key="ColorStarting">#FFC26B</Color>
+    <Color x:Key="ColorStartingBg">#335E3A12</Color>
+    <Color x:Key="ColorAuth">#B59BFF</Color>
+    <Color x:Key="ColorAuthBg">#33462E75</Color>
+    <Color x:Key="ColorError">#FF6478</Color>
+    <Color x:Key="ColorErrorBg">#3B691E2B</Color>
+    <Color x:Key="ColorIdle">#A7A1B3</Color>
+    <Color x:Key="ColorIdleBg">#2E2B2738</Color>
+
+    <!-- Solid Brushes -->
+    <SolidColorBrush x:Key="BrushBgVoid" Color="{StaticResource ColorBgVoid}" />
+    <SolidColorBrush x:Key="BrushBgElevated" Color="{StaticResource ColorBgElevated}" />
+    <SolidColorBrush x:Key="BrushBgGlassSurface" Color="{StaticResource ColorBgGlassSurface}" />
+    <SolidColorBrush x:Key="BrushBgInset" Color="{StaticResource ColorBgInset}" />
+    <SolidColorBrush x:Key="BrushBgInsetDeep" Color="{StaticResource ColorBgInsetDeep}" />
+    <SolidColorBrush x:Key="BrushModalSurface" Color="{StaticResource ColorModalSurface}" />
+    <SolidColorBrush x:Key="BrushModalBackdrop" Color="#B809080D" />
+    <SolidColorBrush x:Key="BrushPopupSurface" Color="{StaticResource ColorPopupSurface}" />
+
+    <SolidColorBrush x:Key="BrushSunsetOrange" Color="{StaticResource ColorSunsetOrange}" />
+    <SolidColorBrush x:Key="BrushWarmCoral" Color="{StaticResource ColorWarmCoral}" />
+    <SolidColorBrush x:Key="BrushSunsetPurple" Color="{StaticResource ColorSunsetPurple}" />
+    <SolidColorBrush x:Key="BrushSoftLavender" Color="{StaticResource ColorSoftLavender}" />
+    <SolidColorBrush x:Key="BrushAmberGlow" Color="{StaticResource ColorAmberGlow}" />
+
+    <SolidColorBrush x:Key="BrushTextPrimary" Color="{StaticResource ColorTextPrimary}" />
+    <SolidColorBrush x:Key="BrushTextSecondary" Color="{StaticResource ColorTextSecondary}" />
+    <SolidColorBrush x:Key="BrushTextMuted" Color="{StaticResource ColorTextMuted}" />
+    <SolidColorBrush x:Key="BrushTextOnAccent" Color="{StaticResource ColorTextOnAccent}" />
+
+    <SolidColorBrush x:Key="BrushBorderGlass" Color="{StaticResource ColorBorderGlass}" />
+    <SolidColorBrush x:Key="BrushBorderGlassStrong" Color="{StaticResource ColorBorderGlassStrong}" />
+
+    <SolidColorBrush x:Key="BrushRunning" Color="{StaticResource ColorRunning}" />
+    <SolidColorBrush x:Key="BrushRunningBg" Color="{StaticResource ColorRunningBg}" />
+    <SolidColorBrush x:Key="BrushStarting" Color="{StaticResource ColorStarting}" />
+    <SolidColorBrush x:Key="BrushStartingBg" Color="{StaticResource ColorStartingBg}" />
+    <SolidColorBrush x:Key="BrushAuth" Color="{StaticResource ColorAuth}" />
+    <SolidColorBrush x:Key="BrushAuthBg" Color="{StaticResource ColorAuthBg}" />
+    <SolidColorBrush x:Key="BrushError" Color="{StaticResource ColorError}" />
+    <SolidColorBrush x:Key="BrushErrorBg" Color="{StaticResource ColorErrorBg}" />
+    <SolidColorBrush x:Key="BrushIdle" Color="{StaticResource ColorIdle}" />
+    <SolidColorBrush x:Key="BrushIdleBg" Color="{StaticResource ColorIdleBg}" />
+
+    <!-- Gradients -->
+    <LinearGradientBrush x:Key="BrushWindowBackdrop" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF101014" Offset="0.0" />
+        <GradientStop Color="#FF161320" Offset="0.52" />
+        <GradientStop Color="#FF111018" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushSunsetGradient" StartPoint="0,0" EndPoint="1,0.3">
+        <GradientStop Color="#FF8A5B" Offset="0.0" />
+        <GradientStop Color="#FF6478" Offset="0.5" />
+        <GradientStop Color="#9467E8" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushSunsetWarmGradient" StartPoint="0,0" EndPoint="1,0.2">
+        <GradientStop Color="#FF8A5B" Offset="0.0" />
+        <GradientStop Color="#FF6478" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushCardSurface" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#D9241E30" Offset="0.0" />
+        <GradientStop Color="#DC1A1723" Offset="0.5" />
+        <GradientStop Color="#E813121A" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushCardSurfaceHover" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EB30253D" Offset="0.0" />
+        <GradientStop Color="#E6221C2E" Offset="0.55" />
+        <GradientStop Color="#F0181521" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushCardSpecularRim" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#4DFFFFFF" Offset="0.0" />
+        <GradientStop Color="#14FFFFFF" Offset="0.4" />
+        <GradientStop Color="#06FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrushGlassSheen" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1FFFFFFF" Offset="0.0" />
+        <GradientStop Color="#06FFFFFF" Offset="0.32" />
+        <GradientStop Color="#00FFFFFF" Offset="0.65" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="BrushGlowOrange" Center="0.16,0.08" GradientOrigin="0.16,0.08" RadiusX="0.52" RadiusY="0.48">
+        <GradientStop Color="#36FF8A5B" Offset="0.0" />
+        <GradientStop Color="#18FF6478" Offset="0.42" />
+        <GradientStop Color="#00101014" Offset="1.0" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="BrushGlowPurple" Center="0.86,0.88" GradientOrigin="0.86,0.88" RadiusX="0.55" RadiusY="0.52">
+        <GradientStop Color="#3A9467E8" Offset="0.0" />
+        <GradientStop Color="#16B59BFF" Offset="0.48" />
+        <GradientStop Color="#00101014" Offset="1.0" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="BrushAuraMask">
+        <GradientStop Color="#FFFFFFFF" Offset="0.0" />
+        <GradientStop Color="#66FFFFFF" Offset="0.48" />
+        <GradientStop Color="#00FFFFFF" Offset="1.0" />
+    </RadialGradientBrush>
+
+    <!-- Radii -->
+    <CornerRadius x:Key="RadiusAccountCard">22</CornerRadius>
+    <CornerRadius x:Key="RadiusAccountInner">15</CornerRadius>
+    <CornerRadius x:Key="RadiusPanel">16</CornerRadius>
+    <CornerRadius x:Key="RadiusControl">11</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">12</CornerRadius>
+
+    <!-- Shadows -->
+    <DropShadowEffect x:Key="ShadowCard" Color="#08060D" Direction="275" ShadowDepth="12" BlurRadius="28" Opacity="0.62" />
+    <DropShadowEffect x:Key="ShadowCardHover" Color="#0A0614" Direction="275" ShadowDepth="16" BlurRadius="34" Opacity="0.72" />
+    <DropShadowEffect x:Key="ShadowAccentGlow" Color="#FF6478" Direction="270" ShadowDepth="4" BlurRadius="16" Opacity="0.34" />
+    <DropShadowEffect x:Key="ShadowSoft" Color="#09070E" Direction="270" ShadowDepth="4" BlurRadius="14" Opacity="0.42" />
+
+    <!-- Crisp Vector Icons (24x24 viewport) -->
+    <StreamGeometry x:Key="GeoPlus">M12,5 V19 M5,12 H19</StreamGeometry>
+    <StreamGeometry x:Key="GeoSparkles">M12,2 C12.8,7.2 16.8,11.2 22,12 C16.8,12.8 12.8,16.8 12,22 C11.2,16.8 7.2,12.8 2,12 C7.2,11.2 11.2,7.2 12,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoBriefcase">M8,7 V5 A2,2 0 0 1 10,3 H14 A2,2 0 0 1 16,5 V7 M3,9 A2,2 0 0 1 5,7 H19 A2,2 0 0 1 21,9 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 Z M3,13 H21</StreamGeometry>
+    <StreamGeometry x:Key="GeoUser">M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 Z M4,20 C4,16 7.5,14 12,14 C16.5,14 20,16 20,20</StreamGeometry>
+    <StreamGeometry x:Key="GeoCode">M8,8 L3,12 L8,16 M16,8 L21,12 L16,16 M14,5 L10,19</StreamGeometry>
+    <StreamGeometry x:Key="GeoRocket">M12,2 C15.5,5 17,9 17,13 L12,17 L7,13 C7,9 8.5,5 12,2 Z M7,13 L4,16 L7,16 M17,13 L20,16 L17,16 M10,17 L12,22 L14,17</StreamGeometry>
+    <StreamGeometry x:Key="GeoShield">M12,2 L20,5.5 V11.5 C20,16.5 16.5,20.2 12,22 C7.5,20.2 4,16.5 4,11.5 V5.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoGlobe">M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M2,12 H22 M12,2 C15,6 15,18 12,22 C9,18 9,6 12,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoLayers">M12,3 L21,8 L12,13 L3,8 Z M3,12.5 L12,17.5 L21,12.5 M3,16.5 L12,21.5 L21,16.5</StreamGeometry>
+    <StreamGeometry x:Key="GeoPin">M14,4 L20,10 L17.5,11.5 L14,15 L14,18 L11,15 L5,21 L9,15 L6,12 L9,12 L12.5,8.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoMore">M12,6 A1.5,1.5 0 1 1 12,5.99 M12,12 A1.5,1.5 0 1 1 12,11.99 M12,18 A1.5,1.5 0 1 1 12,17.99</StreamGeometry>
+    <StreamGeometry x:Key="GeoSearch">M11,4 A7,7 0 1 0 11,18 A7,7 0 1 0 11,4 Z M20,20 L16.2,16.2</StreamGeometry>
+    <StreamGeometry x:Key="GeoSettings">M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9 Z M19.4,15 A1.65,1.65 0 0 0 19.73,16.82 L19.79,16.88 A2,2 0 1 1 16.96,19.71 L16.9,19.65 A1.65,1.65 0 0 0 15.08,19.32 A1.65,1.65 0 0 0 14,20.84 V21 A2,2 0 1 1 10,21 V20.91 A1.65,1.65 0 0 0 8.91,19.39 A1.65,1.65 0 0 0 7.09,19.72 L7.03,19.78 A2,2 0 1 1 4.2,16.95 L4.26,16.89 A1.65,1.65 0 0 0 4.59,15.07 A1.65,1.65 0 0 0 3.08,14 H3 A2,2 0 1 1 3,10 H3.09 A1.65,1.65 0 0 0 4.61,8.91 A1.65,1.65 0 0 0 4.28,7.09 L4.22,7.03 A2,2 0 1 1 7.05,4.2 L7.11,4.26 A1.65,1.65 0 0 0 8.93,4.59 H9 A1.65,1.65 0 0 0 10,3.08 V3 A2,2 0 1 1 14,3 V3.09 A1.65,1.65 0 0 0 15,4.6 A1.65,1.65 0 0 0 16.82,4.27 L16.88,4.21 A2,2 0 1 1 19.71,7.04 L19.65,7.1 A1.65,1.65 0 0 0 19.32,8.92 V9 A1.65,1.65 0 0 0 20.84,10 H21 A2,2 0 1 1 21,14 H20.91 A1.65,1.65 0 0 0 19.4,15 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoActivity">M3,12 H7 L10,5 L14,19 L17,12 H21</StreamGeometry>
+    <StreamGeometry x:Key="GeoRefresh">M20,11 A8,8 0 1 0 18.2,17.2 M20,4 V11 H13</StreamGeometry>
+    <StreamGeometry x:Key="GeoPlay">M8,5 L19,12 L8,19 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoStop">M6,6 H18 V18 H6 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoClose">M6,6 L18,18 M18,6 L6,18</StreamGeometry>
+    <StreamGeometry x:Key="GeoMin">M6,12 H18</StreamGeometry>
+    <StreamGeometry x:Key="GeoMax">M6,6 H18 V18 H6 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoFolder">M3,7 A2,2 0 0 1 5,5 H9 L11,7 H19 A2,2 0 0 1 21,9 V17 A2,2 0 0 1 19,19 H5 A2,2 0 0 1 3,17 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoWarning">M12,3 L22,20 H2 Z M12,9 V14 M12,17 H12.01</StreamGeometry>
+    <StreamGeometry x:Key="GeoCheck">M5,12.5 L10,17.5 L19.5,7</StreamGeometry>
+    <StreamGeometry x:Key="GeoBell">M18,8 A6,6 0 0 0 6,8 C6,15 3,17 3,17 H21 C21,17 18,15 18,8 M13.73,21 A2,2 0 0 1 10.27,21</StreamGeometry>
+    <StreamGeometry x:Key="GeoList">M4,6 H20 M4,12 H20 M4,18 H20</StreamGeometry>
+    <StreamGeometry x:Key="GeoTerminal">M4,6 L10,12 L4,18 M12,18 H20</StreamGeometry>
+    <StreamGeometry x:Key="GeoFlame">M12,2 C18,8 20,13 18,17 A6.5,6.5 0 0 1 6,17 C4,13 6,8 12,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoStar">M12,2 L15,9 L22,9.5 L16.8,14.2 L18.4,21.5 L12,17.8 L5.6,21.5 L7.2,14.2 L2,9.5 L9,9 Z</StreamGeometry>
+    <StreamGeometry x:Key="GeoBot">M12,2 V6 M6,8 H18 A2,2 0 0 1 20,10 V18 A2,2 0 0 1 18,20 H6 A2,2 0 0 1 4,18 V10 A2,2 0 0 1 6,8 Z M9,13 A1,1 0 1 0 9,13.01 M15,13 A1,1 0 1 0 15,13.01 M9,17 H15</StreamGeometry>
+</ResourceDictionary>

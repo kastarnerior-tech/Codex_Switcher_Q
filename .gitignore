@@ -1,0 +1,28 @@
+# .NET / Visual Studio build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.nupkg
+*.snupkg
+*.swp
+*.tmp
+
+# Release binaries belong in GitHub Releases (not Git history)
+builds/
+
+# Test / local runtime artifacts
+csq-render-verify/
+*.log
+upstream/
+reports/
+research/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
