@@ -3,7 +3,7 @@
 ; User profile data in %LOCALAPPDATA%\ChatGPTSwitcherQ is NEVER removed on upgrade or uninstall.
 
 #define MyAppName "ChatGPT Switcher Q"
-#define MyAppVersion "1.6.0"
+#define MyAppVersion "1.6.1"
 #define MyAppPublisher "ChatGPT Switcher Q Contributors"
 #define MyAppExeName "ChatGPTSwitcherQ.exe"
 
@@ -31,7 +31,7 @@ WizardStyle=modern dark
 AppMutex=Local\ChatGPTSwitcherQ.SingleInstance.v1
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=1.6.0.0
+VersionInfoVersion=1.6.1.0
 VersionInfoProductName={#MyAppName}
 
 [Languages]

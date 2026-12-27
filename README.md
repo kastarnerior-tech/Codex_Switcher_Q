@@ -9,9 +9,9 @@
 
 ---
 
-## Возможности (v1.6.0)
+## Возможности (v1.6.1)
 
-- **Sunset Dark Liquid Glass** — тёмный интерфейс с полупрозрачными карточками, мягкими закатными градиентами, скруглениями Windows 11, цветной **DWM-рамкой** окон ChatGPT под акцент профиля и режимом уменьшенной анимации.
+- **Sunset Dark Liquid Glass** — тёмный интерфейс с полупрозрачными карточками, мягкими закатными градиентами, скруглениями Windows 11, цветной **DWM-рамкой** окон ChatGPT под акцент профиля, тёмным меню системного трея с иконками и статусами профилей и режимом уменьшенной анимации.
 - **Чистый первый запуск** — стартовый экран с двумя пустыми карточками «Добавить аккаунт».
 - **Полная изоляция профилей** — раздельные `codex\`, `electron\`, `config\` в `%LOCALAPPDATA%\ChatGPTSwitcherQ\profiles\profile-NNN\` с `cli_auth_credentials_store = "file"`, `mcp_oauth_credentials_store = "file"` и `[windows] sandbox = "unelevated"`.
 - **Персональный `<ИмяАккаунта>.exe` и иконка профиля** — каждый профиль запускается через отдельный исполняемый файл с вшитым PE-ресурсом `RT_GROUP_ICON` (`ProfileSymbol`, `ChatGptBadge` или пользовательская картинка). Общие файлы рантайма подключаются через NTFS hardlink / junction (без дублирования гигабайт и без прав администратора). Корректные имя и иконка отображаются в панели задач Windows 11, Alt-Tab, Диспетчере задач, Микшере громкости и сторонних доках (Refract/Onde).
@@ -33,7 +33,7 @@ Codex-Switcher-Q/
 ├── tests/                    # Автоматические и рендер-тесты (xUnit)
 ├── assets/                   # Иконки приложения (ICO, PNG)
 ├── installer/                # Скрипт установщика Inno Setup (ChatGPTSwitcherQ.iss)
-├── builds/                   # Готовый установщик и портативный EXE (v1.6.0, win-x64)
+├── builds/                   # Готовый установщик и портативный EXE (v1.6.1, win-x64)
 │   ├── ChatGPTSwitcherQ-Setup.exe
 │   └── ChatGPTSwitcherQ.exe
 ├── docs/                     # Архитектура и аудит безопасности
@@ -76,7 +76,8 @@ $dotnet = "dotnet"
 # Публикация self-contained single-file EXE (win-x64)
 & $dotnet publish src\ChatGPT.SwitcherQ.App\ChatGPT.SwitcherQ.App.csproj `
   -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true `
+  -p:IncludeNativeLibrariesForSelfExtract=true `
   -o builds\publish
 Copy-Item builds\publish\ChatGPTSwitcherQ.exe builds\ChatGPTSwitcherQ.exe -Force
 

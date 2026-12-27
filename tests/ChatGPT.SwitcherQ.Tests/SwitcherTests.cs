@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using ChatGPT.SwitcherQ.App;
 using ChatGPT.SwitcherQ.Core;
 using ChatGPT.SwitcherQ.Diagnostics;
 using ChatGPT.SwitcherQ.Launcher;
@@ -839,6 +840,33 @@ public sealed class SwitcherTests : IDisposable
         using var bmp = extracted!.ToBitmap();
         Assert.Equal(32, bmp.Width);
         Assert.Equal(32, bmp.Height);
+    }
+
+    [Fact]
+    public void TrayService_StyledMenuUsesDarkSunsetThemeAndStatusHints()
+    {
+        Loc.Current = AppLanguage.Ru;
+        using var baseFont = TrayService.CreatePreferredFont(9.5f, System.Drawing.FontStyle.Regular);
+        using var hintFont = TrayService.CreatePreferredFont(8.25f, System.Drawing.FontStyle.Regular);
+        using var menu = TrayService.CreateStyledMenu(baseFont, hintFont);
+
+        Assert.True(menu.BackColor.GetBrightness() < 0.2f);
+        Assert.True(menu.ForeColor.GetBrightness() > 0.85f);
+        Assert.False(menu.ShowCheckMargin);
+        Assert.Equal("работает", TrayService.GetStatusHint(ProfileRuntimeStatus.Running));
+        Assert.Equal("запуск…", TrayService.GetStatusHint(ProfileRuntimeStatus.Starting));
+        Assert.Equal("вход", TrayService.GetStatusHint(ProfileRuntimeStatus.AuthRequired));
+        Assert.Equal("ошибка", TrayService.GetStatusHint(ProfileRuntimeStatus.LaunchError));
+        Assert.Null(TrayService.GetStatusHint(ProfileRuntimeStatus.NotRunning));
+
+        var item = TrayService.CreateItem(
+            "Основной ChatGPT",
+            new TrayItemMeta(TrayItemKind.MainProfile, System.Drawing.Color.MediumPurple, ProfileRuntimeStatus.Running, "работает"),
+            baseFont);
+        Assert.Equal("работает", item.ShortcutKeyDisplayString);
+        Assert.DoesNotContain("●", item.Text);
+        Assert.DoesNotContain("○", item.Text);
+        item.Dispose();
     }
 
     private static string Base64Url(string text) =>

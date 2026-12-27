@@ -174,7 +174,7 @@ public static class AppConstants
 {
     public const string ProductName = "ChatGPT Switcher Q";
     public const string Subtitle = "Your accounts. Your workspaces. One launcher.";
-    public const string AppVersion = "1.6.0";
+    public const string AppVersion = "1.6.1";
     public const string PackageName = "OpenAI.Codex";
     public const string ExecutionAlias = "chatgpt-desktop.exe";
     public const string TargetExecutableName = "ChatGPT.exe";

@@ -232,6 +232,67 @@ public sealed class RenderVerification
                     sheet.Save(Path.Combine(outDir, "render-v15-badges.png"), System.Drawing.Imaging.ImageFormat.Png);
                 }
 
+                // Render v1.6.1 Sunset Dark Liquid Glass system tray menu
+                using (var baseFont = TrayService.CreatePreferredFont(9.5f, System.Drawing.FontStyle.Regular))
+                using (var boldFont = TrayService.CreatePreferredFont(9.5f, System.Drawing.FontStyle.Bold))
+                using (var hintFont = TrayService.CreatePreferredFont(8.25f, System.Drawing.FontStyle.Regular))
+                using (var trayMenu = TrayService.CreateStyledMenu(baseFont, hintFont))
+                using (var profileBadge1 = ProfileIconRenderer.RenderPreviewBitmap(
+                    24, "#FF8A5B", "Work", launcher.Installation.InstallLocation, "briefcase", ProfileIconStyle.ProfileSymbol, null))
+                using (var profileBadge2 = ProfileIconRenderer.RenderPreviewBitmap(
+                    24, "#9467E8", "Dev", launcher.Installation.InstallLocation, "code", ProfileIconStyle.ProfileSymbol, null))
+                {
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Открыть ChatGPT Switcher Q",
+                        new TrayItemMeta(TrayItemKind.Launcher, System.Drawing.Color.FromArgb(255, 138, 91)),
+                        boldFont));
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Быстрый переключатель…",
+                        new TrayItemMeta(TrayItemKind.QuickSwitch, System.Drawing.Color.FromArgb(181, 155, 255), RightHint: "Ctrl+Alt+Space"),
+                        baseFont));
+                    trayMenu.Items.Add(TrayService.CreateSeparator());
+                    var mainRow = TrayService.CreateItem(
+                        "Основной ChatGPT",
+                        new TrayItemMeta(TrayItemKind.MainProfile, System.Drawing.Color.FromArgb(181, 155, 255), ProfileRuntimeStatus.Running, "работает"),
+                        baseFont);
+                    trayMenu.Items.Add(mainRow);
+                    trayMenu.Items.Add(TrayService.CreateSeparator());
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Рабочий",
+                        new TrayItemMeta(TrayItemKind.Profile, System.Drawing.Color.FromArgb(255, 138, 91), ProfileRuntimeStatus.Running, "работает"),
+                        baseFont,
+                        image: profileBadge1));
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Личный",
+                        new TrayItemMeta(TrayItemKind.Profile, System.Drawing.Color.FromArgb(148, 103, 232), ProfileRuntimeStatus.NotRunning),
+                        baseFont,
+                        image: profileBadge2));
+                    trayMenu.Items.Add(TrayService.CreateSeparator());
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Открыть все аккаунты",
+                        new TrayItemMeta(TrayItemKind.OpenAll, System.Drawing.Color.FromArgb(255, 138, 91)),
+                        baseFont));
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Закрыть управляемые аккаунты",
+                        new TrayItemMeta(TrayItemKind.CloseAll, System.Drawing.Color.FromArgb(167, 161, 179)),
+                        baseFont));
+                    trayMenu.Items.Add(TrayService.CreateSeparator());
+                    trayMenu.Items.Add(TrayService.CreateItem(
+                        "Выход",
+                        new TrayItemMeta(TrayItemKind.Exit, System.Drawing.Color.FromArgb(255, 100, 120)),
+                        baseFont));
+
+                    mainRow.Select();
+                    trayMenu.CreateControl();
+                    trayMenu.PerformLayout();
+                    var sz = trayMenu.PreferredSize;
+                    trayMenu.Size = sz;
+                    trayMenu.PerformLayout();
+                    using var bmp = new System.Drawing.Bitmap(Math.Max(1, sz.Width), Math.Max(1, sz.Height));
+                    trayMenu.DrawToBitmap(bmp, new System.Drawing.Rectangle(0, 0, bmp.Width, bmp.Height));
+                    bmp.Save(Path.Combine(outDir, "render-tray-menu.png"), System.Drawing.Imaging.ImageFormat.Png);
+                }
+
                 notifs.Dispose();
                 Directory.Delete(temp, true);
             }
